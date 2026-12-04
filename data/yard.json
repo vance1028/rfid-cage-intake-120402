@@ -1,0 +1,172 @@
+{
+  "reader": {
+    "id": "R48",
+    "powerDbm": [
+      13,
+      24,
+      30
+    ],
+    "retuneMs": 60,
+    "roundMs": [
+      160,
+      330
+    ],
+    "ports": [
+      "NL",
+      "NR",
+      "SL",
+      "SR"
+    ]
+  },
+  "lanes": [
+    {
+      "id": "N",
+      "expectedPorts": [
+        "NL",
+        "NR"
+      ],
+      "spillPorts": [
+        "SL",
+        "SR"
+      ]
+    },
+    {
+      "id": "S",
+      "expectedPorts": [
+        "SL",
+        "SR"
+      ],
+      "spillPorts": [
+        "NL",
+        "NR"
+      ]
+    }
+  ],
+  "cages": [
+    {
+      "id": "CN8",
+      "expected": [
+        "E41",
+        "E44"
+      ],
+      "lane": "N"
+    },
+    {
+      "id": "CS4",
+      "expected": [
+        "E42",
+        "E43"
+      ],
+      "lane": "S"
+    }
+  ],
+  "observations": [
+    {
+      "reader": "R48",
+      "boot": "B4",
+      "round": 13,
+      "antenna": "NL",
+      "epc": "E41",
+      "rssi": -60,
+      "tick": 360
+    },
+    {
+      "reader": "R48",
+      "boot": "B4",
+      "round": 13,
+      "antenna": "NL",
+      "epc": "E42",
+      "rssi": -41,
+      "tick": 369
+    },
+    {
+      "reader": "R48",
+      "boot": "B4",
+      "round": 14,
+      "antenna": "SL",
+      "epc": "E42",
+      "rssi": -52,
+      "tick": 618
+    },
+    {
+      "reader": "R48",
+      "boot": "B4",
+      "round": 13,
+      "antenna": "NL",
+      "epc": "E42",
+      "rssi": -41,
+      "tick": 369
+    },
+    {
+      "reader": "R48",
+      "boot": "B5",
+      "round": 0,
+      "antenna": "SR",
+      "epc": "E43",
+      "rssi": -47,
+      "tick": 40
+    }
+  ],
+  "positionEvents": [
+    {
+      "cage": "CN8",
+      "lane": "N",
+      "orientation": "front",
+      "at": 100
+    },
+    {
+      "cage": "CS4",
+      "lane": "S",
+      "orientation": "right",
+      "at": 180
+    },
+    {
+      "cage": "CS4",
+      "lane": "S",
+      "orientation": "back",
+      "at": 570
+    }
+  ],
+  "contents": [
+    {
+      "parent": "CN8",
+      "child": "Liner8",
+      "epc": "E44"
+    },
+    {
+      "parent": "Liner8",
+      "child": "Hook8",
+      "epc": "E45"
+    },
+    {
+      "parent": "CS4",
+      "child": "Liner4",
+      "epc": "E42"
+    }
+  ],
+  "separations": [
+    {
+      "tick": 440,
+      "source": "Liner8",
+      "child": "Hook8",
+      "operator": "O3",
+      "destination": "S"
+    }
+  ],
+  "windows": [
+    {
+      "lane": "N",
+      "open": [
+        200,
+        680
+      ]
+    },
+    {
+      "lane": "S",
+      "open": [
+        420,
+        1020
+      ]
+    }
+  ]
+}

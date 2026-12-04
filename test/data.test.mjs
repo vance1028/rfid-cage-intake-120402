@@ -14,4 +14,11 @@ test('合成记录保留工位所需的设备与关联事实', async () => {
     assert(d.observations.some(o => o.boot === 'B5' && o.round === 0))
     assert(d.contents.some(c => c.child === d.separations[0].child))
     assert(d.separations[0].tick >= d.windows[1].open[0])
+    const [batch,retransmission,later] = d.networkBatches
+    assert.equal(batch.batch, retransmission.batch)
+    assert.deepEqual(batch.items,retransmission.items)
+    assert.equal(batch.reader, later.reader)
+    assert.notEqual(batch.boot,later.boot)
+    assert(d.moveEvents[0].at < batch.items[0].tick)
+    assert(d.spectrumProfiles[0].maxPowerDbm[0] > d.spectrumProfiles[1].maxPowerDbm[0])
 })

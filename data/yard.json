@@ -168,5 +168,103 @@
         1020
       ]
     }
+  ],
+  "networkReader": {
+    "id": "R55",
+    "port": "OUT",
+    "batchWindowMs": 170,
+    "powerDbm": [
+      10,
+      18,
+      25
+    ]
+  },
+  "spectrumProfiles": [
+    {
+      "readers": [
+        "R48",
+        "R55"
+      ],
+      "ports": [
+        "NL",
+        "OUT"
+      ],
+      "maxPowerDbm": [
+        30,
+        18
+      ],
+      "concurrent": true
+    },
+    {
+      "readers": [
+        "R48",
+        "R55"
+      ],
+      "ports": [
+        "SR",
+        "OUT"
+      ],
+      "maxPowerDbm": [
+        13,
+        10
+      ],
+      "concurrent": true
+    }
+  ],
+  "moveEvents": [
+    {
+      "at": 503,
+      "cage": "Liner8",
+      "from": "N",
+      "to": "OUT",
+      "operator": "O3"
+    }
+  ],
+  "networkBatches": [
+    {
+      "at": 541,
+      "reader": "R55",
+      "boot": "w7",
+      "batch": 18,
+      "items": [
+        {
+          "round": 6,
+          "tick": 533,
+          "antenna": "OUT",
+          "epc": "E44",
+          "rssi": -57
+        }
+      ]
+    },
+    {
+      "at": 733,
+      "reader": "R55",
+      "boot": "w7",
+      "batch": 18,
+      "items": [
+        {
+          "round": 6,
+          "tick": 533,
+          "antenna": "OUT",
+          "epc": "E44",
+          "rssi": -57
+        }
+      ]
+    },
+    {
+      "at": 814,
+      "reader": "R55",
+      "boot": "w8",
+      "batch": 18,
+      "items": [
+        {
+          "round": 1,
+          "tick": 74,
+          "antenna": "OUT",
+          "epc": "E45",
+          "rssi": -63
+        }
+      ]
+    }
   ]
 }
